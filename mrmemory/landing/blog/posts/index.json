@@ -2,8 +2,8 @@
   {
     "slug": "untitled",
     "title": "Untitled",
-    "description": "You're stuck in a never-ending loop of re-explaining features to users who've already asked about them. Your AI agent can't recall past conversations, lead",
-    "date": "2026-11-22",
+    "description": "[OLLAMA ERROR] HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError('<urllib3.connectio",
+    "date": "2026-12-03",
     "readTime": "1 min read",
     "tags": []
   },
