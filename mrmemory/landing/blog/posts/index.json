@@ -2,9 +2,9 @@
   {
     "slug": "untitled",
     "title": "Untitled",
-    "description": "[OLLAMA ERROR] HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError('<urllib3.connectio",
-    "date": "2026-12-03",
-    "readTime": "1 min read",
+    "description": "**The Limits of Keyword Search**",
+    "date": "2026-12-04",
+    "readTime": "2 min read",
     "tags": []
   },
   {
