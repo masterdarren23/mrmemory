@@ -1,5 +1,13 @@
 [
   {
+    "slug": "untitled",
+    "title": "Untitled",
+    "description": "**The Memory Management Nightmare: How the Three-Layer Governance Model Saves the Day**",
+    "date": "2026-12-06",
+    "readTime": "2 min read",
+    "tags": []
+  },
+  {
     "slug": "the-context-overflow-problem",
     "title": "The Context Overflow Problem",
     "description": "title: \"Memory Compression for AI Agents: Stopping Context Overflow in its Tracks\"",
@@ -9,14 +17,6 @@
       "AI",
       "MrMemory"
     ]
-  },
-  {
-    "slug": "untitled",
-    "title": "Untitled",
-    "description": "**The Limits of Keyword Search**",
-    "date": "2026-12-04",
-    "readTime": "2 min read",
-    "tags": []
   },
   {
     "slug": "top-5-ai-agent-memory-solutions-in-2026-persistent-memory-for-production-grade-l",
