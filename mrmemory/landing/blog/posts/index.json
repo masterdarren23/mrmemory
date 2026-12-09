@@ -1,5 +1,13 @@
 [
   {
+    "slug": "untitled",
+    "title": "Untitled",
+    "description": "Here is the rewritten article:",
+    "date": "2026-12-09",
+    "readTime": "2 min read",
+    "tags": []
+  },
+  {
     "slug": "the-memory-problem-in-multi-agent-systems",
     "title": "The Memory Problem in Multi-Agent Systems",
     "description": "title: \"Designing Memory Schemas for Multi-Agent Systems\"",
@@ -9,14 +17,6 @@
       "AI",
       "MrMemory"
     ]
-  },
-  {
-    "slug": "untitled",
-    "title": "Untitled",
-    "description": "Your multi-agent workflow is tanking. LLMs running in parallel are causing performance issues, accuracy problems, and security risks. What's going on?",
-    "date": "2026-12-07",
-    "readTime": "1 min read",
-    "tags": []
   },
   {
     "slug": "the-context-overflow-problem",
