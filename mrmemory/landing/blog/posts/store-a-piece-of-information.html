@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TS0RXEVBH6"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-TS0RXEVBH6');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Store a piece of information — MrMemory Blog</title>
+<meta name="description" content="**Solving the Persistent Memory Problem: A Step-by-Step Guide to Implementing Agent Memory in AI Development**">
+<meta property="og:title" content="Store a piece of information">
+<meta property="og:description" content="**Solving the Persistent Memory Problem: A Step-by-Step Guide to Implementing Agent Memory in AI Development**">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mrmemory.dev/blog/posts/store-a-piece-of-information.html">
+<link rel="canonical" href="https://mrmemory.dev/blog/posts/store-a-piece-of-information.html">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0b;--bg2:#111113;--bg3:#18181b;--border:#27272a;
+  --text:#fafafa;--text2:#a1a1aa;--text3:#71717a;
+  --accent:#6d5cff;--accent2:#8b7aff;--green:#22c55e;
+  --mono:'SF Mono','Cascadia Code','Fira Code','Consolas',monospace;
+  --sans:-apple-system,BlinkMacSystemFont,'Segoe UI','Inter',Helvetica,Arial,sans-serif;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:720px;margin:0 auto;padding:0 24px}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,11,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+nav .nav-inner{max-width:1080px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font-family:var(--mono);font-weight:700;font-size:1.1rem;letter-spacing:-.02em;color:var(--text)}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:20px;align-items:center}
+.nav-links a{font-size:.875rem;color:var(--text2);transition:color .2s}
+.nav-links a:hover{color:var(--text);text-decoration:none}
+.nav-cta{padding:6px 16px;border:1px solid var(--border);border-radius:6px}
+
+/* Article */
+.article-header{padding-top:120px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.article-header h1{font-size:2.2rem;font-weight:700;letter-spacing:-.03em;line-height:1.2;margin-bottom:16px}
+.article-meta{font-size:.9rem;color:var(--text3);display:flex;gap:16px;margin-bottom:16px}
+.article-tags{display:flex;gap:8px;flex-wrap:wrap}
+.article-tags .tag{font-family:var(--mono);font-size:.75rem;color:var(--accent2);border:1px solid rgba(109,92,255,.3);border-radius:999px;padding:2px 10px}
+
+/* Content */
+.article-content{padding:48px 0}
+.article-content h2{font-size:1.5rem;font-weight:600;letter-spacing:-.02em;margin:48px 0 16px;padding-top:16px;border-top:1px solid var(--border)}
+.article-content h3{font-size:1.2rem;font-weight:600;margin:32px 0 12px}
+.article-content p{color:var(--text2);margin-bottom:16px}
+.article-content ul,.article-content ol{color:var(--text2);margin-bottom:16px;padding-left:24px}
+.article-content li{margin-bottom:8px}
+.article-content strong{color:var(--text)}
+.article-content code{font-family:var(--mono);font-size:.875em;background:var(--bg3);padding:2px 6px;border-radius:4px;color:var(--accent2)}
+.article-content pre{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:20px;overflow-x:auto;margin-bottom:24px}
+.article-content pre code{background:none;padding:0;font-size:.875rem;color:var(--text)}
+.article-content blockquote{border-left:3px solid var(--accent);padding:12px 20px;margin:24px 0;background:var(--bg2);border-radius:0 8px 8px 0;color:var(--text2)}
+.article-content table{width:100%;border-collapse:collapse;margin:24px 0}
+.article-content th,.article-content td{padding:10px 14px;border:1px solid var(--border);text-align:left;font-size:.9rem}
+.article-content th{background:var(--bg2);color:var(--text);font-weight:600}
+.article-content td{color:var(--text2)}
+
+/* CTA */
+.article-cta{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:32px;text-align:center;margin:48px 0}
+.article-cta h3{font-size:1.3rem;margin-bottom:8px}
+.article-cta p{color:var(--text2);margin-bottom:20px}
+.article-cta a.btn{display:inline-block;padding:12px 28px;background:var(--accent);color:white;border-radius:8px;font-weight:600;font-size:.95rem;transition:background .2s}
+.article-cta a.btn:hover{background:var(--accent2);text-decoration:none}
+
+/* Back link */
+.back-link{display:inline-block;margin-top:120px;margin-bottom:32px;font-size:.9rem;color:var(--text3)}
+.back-link:hover{color:var(--text2)}
+
+/* Footer */
+footer{border-top:1px solid var(--border);padding:32px 0;text-align:center;color:var(--text3);font-size:.85rem;margin-top:48px}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="nav-inner">
+  <a href="/" class="logo">Mr<span>Memory</span></a>
+  <div class="nav-links">
+    <a href="/docs">Docs</a>
+    <a href="/blog">Blog</a>
+    <a href="https://github.com/masterdarren23/mrmemory">GitHub</a>
+    <a href="https://buy.stripe.com/00w4gB2REex4daHeP38g001" class="nav-cta">Start Free Trial</a>
+  </div>
+</div>
+</nav>
+
+<div class="container">
+  <a href="/blog" class="back-link">← Back to Blog</a>
+  
+  <article>
+    <div class="article-header">
+      <h1>Store a piece of information</h1>
+      <div class="article-meta">
+        <span>2026-12-10</span>
+        <span>3 min read</span>
+      </div>
+      <div class="article-tags"><span class="tag">AI</span><span class="tag">MrMemory</span></div>
+    </div>
+
+    <div class="article-content">
+      <p><strong>Solving the Persistent Memory Problem: A Step-by-Step Guide to Implementing Agent Memory in AI Development</strong></p>
+
+<p><strong>Meta Description:</strong> Build AI agents with persistent memory to improve user experience, reduce context repetition, and enhance learning capabilities.</p>
+
+<h3>The Stateless Problem</h3>
+
+<p>Every time a user interacts with your AI agent, the conversation starts from scratch. This leads to repeated context, inconsistent responses, and a poor user experience. For instance, imagine trying to order a coffee from a barista who forgets your regular drink every time. You'd get frustrated, right?</p>
+
+<h3>Types of Memory in AI Agents</h3>
+
+<p>To create a more effective AI agent, you need to understand the different types of memory:</p>
+
+<ul>
+<li><strong>Identity Memory:</strong> This is the foundational knowledge about who the agent is, its capabilities, boundaries, and behavioral guidelines.</li>
+<li><strong>Context Memory:</strong> This includes user preferences, past interactions, and relevant context gathered during conversations.</li>
+<li><strong>Working Memory:</strong> A temporary storage area for processing and manipulating information.</li>
+</ul>
+
+<h3>Implementation: Step-by-Step</h3>
+
+<p>To implement persistent memory in your AI agents, follow these steps:</p>
+
+<ol>
+<li><strong>Choose a Memory Architecture Pattern:</strong> Select a suitable architecture pattern based on your application's requirements, such as a flat file store or a cloud-based service.</li>
+<li><strong>Select a Storage Strategy:</strong> Decide on a storage strategy, such as file-based storage or in-memory storage, considering factors like data volume and scalability.</li>
+<li><strong>Implement Memory Retrieval:</strong> Develop a mechanism for retrieving relevant context and information from the memory store using techniques like contextual retrieval or meta-data retrieval.</li>
+<li><strong>Integrate with Your Framework:</strong> Integrate the memory component with your AI framework, ensuring interaction between the agent and the memory store.</li>
+</ol>
+
+<p>Here's an example using MrMemory's API:</p>
+
+<pre><code class="language-python">
+from mrmemory import MrMemory
+
+client = MrMemory(api_key=&quot;your-key&quot;)
+
+# Store a piece of information
+client.remember(&quot;user prefers dark mode&quot;, tags=[&quot;preferences&quot;])
+
+# Retrieve a piece of information
+results = client.recall(&quot;what theme does the user like?&quot;)
+</code></pre>
+
+<h3>Storage Strategies</h3>
+
+<p>When choosing a storage strategy, consider the following factors:</p>
+
+<ul>
+<li><strong>Data Volume:</strong> Estimate the amount of data your application will generate and store.</li>
+<li><strong>Data Structure:</strong> Determine the data structure that best fits your application's needs, such as a key-value store or a graph database.</li>
+<li><strong>Scalability:</strong> Ensure the storage solution can scale with your application's growth.</li>
+</ul>
+
+<h3>Memory Retrieval</h3>
+
+<p>Memory retrieval is a critical component of persistent memory. Develop a mechanism for retrieving relevant context and information from the memory store.</p>
+
+<h3>Framework Integrations</h3>
+
+<p>Integrate the memory component with your AI framework, ensuring interaction between the agent and the memory store. This may involve API integration or event-driven architecture.</p>
+
+<h3>Production Considerations</h3>
+
+<p>When deploying your AI agent with persistent memory, consider the following production considerations:</p>
+
+<ul>
+<li><strong>Scalability:</strong> Ensure the memory solution can scale with your application's growth.</li>
+<li><strong>Security:</strong> Implement robust security measures to protect user data and prevent data breaches.</li>
+<li><strong>Monitoring:</strong> Monitor the memory solution for performance, errors, and data integrity.</li>
+</ul>
+
+<h3>Comparison of Alternatives</h3>
+
+<p>Other solutions, such as Mem0, Zep, and MemGPT, offer similar functionality but may have different strengths and weaknesses. Consider the following comparison:</p>
+
+<table>
+<tr><th>Solution</th><th>Memory Architecture</th><th>Storage Strategy</th><th>Scalability</th><th>Security</th></tr>
+<tr><th>MrMemory</th><th>Flat File Store</th><th>File-Based Storage</th><th>Scalable</th><th>Robust</th></tr>
+<tr><th>Mem0</th><th>Graph Database</th><th>In-Memory Storage</th><th>Limited</th><th>Basic</th></tr>
+<table>
+<tr><th>Zep</th><th>Database Store</th><th>Database Storage</th><th>Limited</th><th>Basic</th></tr>
+<tr><th>MemGPT</th><th>Cloud-Based Service</th><th>Cloud-Based Storage</th><th>Scalable</th><th>Robust</th></tr>
+
+<h3>Conclusion</h3>
+
+<p>Implementing persistent memory in your AI agents can significantly improve user experience, reduce context repetition, and enhance learning capabilities. By following the steps outlined in this guide, you can create effective and user-friendly applications that adapt, learn, and improve over time.</p>
+
+<p><strong>Try MrMemory today</strong> and see how it can transform your AI development experience.</p>
+
+<p><strong>Internal Links:</strong></p>
+
+<ul>
+<li><a href="https://mrmemory.dev/docs/persistent-memory/">How to Build AI Agents with Persistent Memory</a></li>
+<li><a href="https://mrmemory.dev/docs/api/">MrMemory API Documentation</a></li>
+</ul>
+
+<p><strong>Tags:</strong></p>
+
+<ul>
+<li>persistent memory</li>
+<li>AI agents</li>
+<li>memory architecture</li>
+<li>storage strategy</li>
+<li>memory retrieval</li>
+<li>framework integrations</li>
+<li>production considerations</li>
+</ul>
+    </div>
+
+    <div class="article-cta">
+      <h3>Ready to give your AI agents memory?</h3>
+      <p>Install in one line. Remember forever. Start with a 7-day free trial.</p>
+      <a href="https://buy.stripe.com/00w4gB2REex4daHeP38g001" class="btn">Start Free Trial →</a>
+    </div>
+  </article>
+</div>
+
+<footer>
+  <div class="container">
+    &copy; 2026 MrMemory &middot; <a href="/">Home</a> &middot; <a href="/docs">Docs</a> &middot; <a href="https://github.com/masterdarren23/mrmemory">GitHub</a>
+  </div>
+</footer>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
