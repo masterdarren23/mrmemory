@@ -1,5 +1,13 @@
 [
   {
+    "slug": "untitled",
+    "title": "Untitled",
+    "description": "**Fixing AI Amnesia: Real-World Examples of Effective Memory Implementations**",
+    "date": "2026-12-14",
+    "readTime": "1 min read",
+    "tags": []
+  },
+  {
     "slug": "the-stateless-problem-how-to-give-your-ai-agents-a-memory",
     "title": "The Stateless Problem: How to Give Your AI Agents a Memory",
     "description": "Tired of building AI agents that forget everything the moment a user returns? Learn how to implement persistent memory and improve your agents' performance.",
@@ -12,14 +20,6 @@
       "LLMs",
       "stateless problem"
     ]
-  },
-  {
-    "slug": "untitled",
-    "title": "Untitled",
-    "description": "**Overcoming Context Window Limitations with Long-Term Memory**",
-    "date": "2026-12-12",
-    "readTime": "2 min read",
-    "tags": []
   },
   {
     "slug": "store-a-piece-of-information",

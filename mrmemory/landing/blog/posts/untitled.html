@@ -12,9 +12,9 @@ gtag('config', 'G-TS0RXEVBH6');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Untitled — MrMemory Blog</title>
-<meta name="description" content="**Overcoming Context Window Limitations with Long-Term Memory**">
+<meta name="description" content="**Fixing AI Amnesia: Real-World Examples of Effective Memory Implementations**">
 <meta property="og:title" content="Untitled">
-<meta property="og:description" content="**Overcoming Context Window Limitations with Long-Term Memory**">
+<meta property="og:description" content="**Fixing AI Amnesia: Real-World Examples of Effective Memory Implementations**">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://mrmemory.dev/blog/posts/untitled.html">
 <link rel="canonical" href="https://mrmemory.dev/blog/posts/untitled.html">
@@ -103,88 +103,63 @@ footer{border-top:1px solid var(--border);padding:32px 0;text-align:center;color
     <div class="article-header">
       <h1>Untitled</h1>
       <div class="article-meta">
-        <span>2026-12-12</span>
-        <span>2 min read</span>
+        <span>2026-12-14</span>
+        <span>1 min read</span>
       </div>
       <div class="article-tags"></div>
     </div>
 
     <div class="article-content">
-      <p><strong>Overcoming Context Window Limitations with Long-Term Memory</strong></p>
-<p>===========================================================</p>
+      <p><strong>Fixing AI Amnesia: Real-World Examples of Effective Memory Implementations</strong></p>
 
-<p><strong>Meta description:</strong> Learn how to implement long-term memory in AI agents and overcome the limitations of context windows.</p>
+<p>Meta description: "Discover how to overcome AI agent memory limitations with real-world examples and implement effective memory solutions for your app."</p>
 
-<p><strong>The Problem with Stateless AI Agents</strong></p>
-<p>---------------------------------------</p>
+<p>---</p>
 
-<p>Imagine building an AI agent that can only remember what it processed in the last second. Sounds like a recipe for disaster, right? Without long-term memory, AI agents are stuck in a state of perpetual forgetfulness, reprocessing context on every invocation and struggling to build continuity across interactions. This limitation can lead to inaccurate or unreliable responses, especially in workflows that span days or departments.</p>
+<h3>The Amnesia Problem</h3>
 
-<p><strong>Choosing the Right Persistence Framework</strong></p>
-<p>------------------------------------------</p>
+<p>Have you ever reopened a chat with an AI agent only to have it forget everything? This frustrating experience is all too common. But it doesn't have to be. Large Language Models (LLMs) like GPT-4, Claude, and Gemini are stateless by design. Every API call is independent, and the model has zero awareness of your previous conversation unless you pass the entire chat history as context. This can lead to token explosion and other issues.</p>
 
-<p>To implement long-term memory for AI agents, you need a persistence framework that fits your needs. We'll focus on Mem0, a lightweight and efficient framework that's easy to integrate into your AI agent.</p>
+<h3>Effective Forgetting with Vector Relevance Scores</h3>
 
+<p>One effective way to implement memory in AI agents is through decay functions applied to vector relevance scores. By analyzing the results of vector similarity, you can determine which memories to retain and which to forget. This approach is more efficient than storing entire chat histories and can help prevent token explosion.</p>
+
+<p>Here's an example of how to implement effective forgetting using MrMemory's API:</p>
 <pre><code class="language-python">
-pip install mrmemory
 from mrmemory import MrMemory
 client = MrMemory(api_key=&quot;your-key&quot;)
-</code></pre>
-
-<p><strong>Implementing Long-Term Memory with Mem0</strong></p>
-<p>------------------------------------------</p>
-
-<p>Here's a step-by-step guide to implementing long-term memory for AI agents:</p>
-
-<ol>
-<li><strong>Install Mem0</strong>: Get the framework installed in Python and configure it with the right vector backend.</li>
-<li><strong>Add memories after each agent turn</strong>: Use the store pattern to add memories after each agent turn. This ensures that your AI agent can recall relevant information across multiple interactions.</li>
-<li><strong>Retrieve memories before each LLM call</strong>: Retrieve relevant memories before each LLM call and inject them into the system prompt. This helps your AI agent build context and avoid reprocessing the same information multiple times.</li>
-<li><strong>Scope every memory operation</strong>: Scope every memory operation to an authenticated user ID to ensure that sensitive information is stored securely.</li>
-<li><strong>Move to production with async writes and a persistent backend</strong>: Take your implementation to production with async writes and a persistent backend for high-performance and reliability.</li>
-</ol>
-
-<pre><code class="language-python">
 client.remember(&quot;user prefers dark mode&quot;, tags=[&quot;preferences&quot;])
 results = client.recall(&quot;what theme does the user like?&quot;)
 </code></pre>
+<h3>Real-World Memory Implementations</h3>
 
-<p><strong>Comparison with Alternatives</strong></p>
-<p>--------------------------------</p>
+<ol>
+<li><strong>LlamaIndex</strong>: Stores and retrieves large amounts of text data efficiently.</li>
+<li><strong>CrewAI</strong>: Enables multi-agent systems to share and access each other's memories.</li>
+<li><strong>Hermes Agent</strong>: Uses vector similarity and decay functions to retain and retrieve long-term memories.</li>
+<li><strong>Graphiti</strong>: Supports Neo4j, FalkorDB, and Kuzu as storage backends for AI memory.</li>
+<li><strong>MrMemory</strong>: A managed memory API for AI agents that provides a simple and efficient way to store and retrieve memories.</li>
+</ol>
 
-<p>While Mem0 is a popular choice, other frameworks like Zep and MemGPT also offer similar functionality. Here's a brief comparison:</p>
+<h3>Alternatives to Mem0, Zep, and MemGPT</h3>
 
-<ul>
-<li><strong>Mem0</strong>: Lightweight and efficient, with a simple API and easy integration.</li>
-<li><strong>Zep</strong>: Offers advanced features like temporal queries, but with a more complex API.</li>
-<li><strong>MemGPT</strong>: Designed for large-scale applications, with a robust API and high-performance capabilities.</li>
-</ul>
+<p>While Mem0, Zep, and MemGPT have their uses, they're limited. But mem0 lacks compression, self-edit tools, and three-layer governance — zep and MemGPT are self-hosted only. MrMemory offers a more comprehensive solution that addresses these limitations.</p>
 
-<p><strong>Conclusion</strong></p>
-<p>----------</p>
+<h3>Conclusion</h3>
 
-<p>Implementing long-term memory for AI agents is a crucial step in overcoming the limitations of context windows. With the right persistence framework and a step-by-step guide, you can build AI agents that retain context and information across multiple interactions. Try MrMemory today and see the difference for yourself!</p>
+<p>AI agent memory limitations are a common problem. By implementing effective forgetting and using real-world examples like MrMemory, you can build AI agents that truly remember. Try MrMemory today and see the difference for yourself!</p>
 
-<p><strong>Try MrMemory</strong>: <a href="https://mrmemory.dev">https://mrmemory.dev</a></p>
+<p>---</p>
 
-<p><strong>Suggested internal links:</strong></p>
-
-<ul>
-<li><a href="https://mrmemory.dev/docs/memory">AI Agent Memory</a></li>
-<li><a href="https://mrmemory.dev/docs">MrMemory Documentation</a></li>
-</ul>
-
-<p><strong>Tags:</strong></p>
+<p><strong>Related Reading:</strong></p>
 
 <ul>
-<li>long-term memory</li>
-<li>AI agents</li>
-<li>context windows</li>
-<li>persistence framework</li>
-<li>Mem0</li>
-<li>Zep</li>
-<li>MemGPT</li>
+<li><a href="link">Agent Memory: Why Your AI Has Amnesia and How to Fix It</a></li>
+<li><a href="link">Your AI Agent Has Amnesia — Here’s How to Fix It</a></li>
+<li><a href="link">MrMemory Documentation</a></li>
 </ul>
+
+<p><strong>Tags:</strong> ai-agent-memory, effective-forgetting, mrmemory, real-world-examples, ai-memory-solutions, mem0, zep, memgpt</p>
     </div>
 
     <div class="article-cta">
