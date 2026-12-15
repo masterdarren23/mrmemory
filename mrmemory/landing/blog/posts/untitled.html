@@ -12,9 +12,9 @@ gtag('config', 'G-TS0RXEVBH6');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Untitled — MrMemory Blog</title>
-<meta name="description" content="**Fixing AI Amnesia: Real-World Examples of Effective Memory Implementations**">
+<meta name="description" content="Imagine having a support bot that forgets yesterday&#x27;s ticket or a chatbot that can&#x27;t recall your favorite music genre. Current large language models (LLMs)">
 <meta property="og:title" content="Untitled">
-<meta property="og:description" content="**Fixing AI Amnesia: Real-World Examples of Effective Memory Implementations**">
+<meta property="og:description" content="Imagine having a support bot that forgets yesterday&#x27;s ticket or a chatbot that can&#x27;t recall your favorite music genre. Current large language models (LLMs)">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://mrmemory.dev/blog/posts/untitled.html">
 <link rel="canonical" href="https://mrmemory.dev/blog/posts/untitled.html">
@@ -103,63 +103,51 @@ footer{border-top:1px solid var(--border);padding:32px 0;text-align:center;color
     <div class="article-header">
       <h1>Untitled</h1>
       <div class="article-meta">
-        <span>2026-12-14</span>
+        <span>2026-12-15</span>
         <span>1 min read</span>
       </div>
       <div class="article-tags"></div>
     </div>
 
     <div class="article-content">
-      <p><strong>Fixing AI Amnesia: Real-World Examples of Effective Memory Implementations</strong></p>
+      <h3>The Lost Context Problem</h3>
+<p>Imagine having a support bot that forgets yesterday's ticket or a chatbot that can't recall your favorite music genre. Current large language models (LLMs) are designed to be stateless, treating each conversation as a new start. This limitation leads to lost context and poor decision-making.</p>
 
-<p>Meta description: "Discover how to overcome AI agent memory limitations with real-world examples and implement effective memory solutions for your app."</p>
+<h3>The Limitations of Context Windows</h3>
+<p>Context windows, a common solution, come with their own set of problems. Sending 100,000 tokens per request is expensive and slows down inference. Models don't uniformly attend to everything in a long context, resulting in the "lost in the middle" problem. Context windows also don't survive between sessions, requiring a refresh of the page to start from scratch.</p>
 
-<p>---</p>
-
-<h3>The Amnesia Problem</h3>
-
-<p>Have you ever reopened a chat with an AI agent only to have it forget everything? This frustrating experience is all too common. But it doesn't have to be. Large Language Models (LLMs) like GPT-4, Claude, and Gemini are stateless by design. Every API call is independent, and the model has zero awareness of your previous conversation unless you pass the entire chat history as context. This can lead to token explosion and other issues.</p>
-
-<h3>Effective Forgetting with Vector Relevance Scores</h3>
-
-<p>One effective way to implement memory in AI agents is through decay functions applied to vector relevance scores. By analyzing the results of vector similarity, you can determine which memories to retain and which to forget. This approach is more efficient than storing entire chat histories and can help prevent token explosion.</p>
-
-<p>Here's an example of how to implement effective forgetting using MrMemory's API:</p>
+<h3>Implementing Persistent Context with MrMemory</h3>
+<p>MrMemory is a Managed Memory API that helps you build persistent context for your AI agents. With MrMemory, you can store and retrieve relevant context using a simple API. Here's an example of how to use MrMemory to remember a user's preference:</p>
 <pre><code class="language-python">
+pip install mrmemory
 from mrmemory import MrMemory
 client = MrMemory(api_key=&quot;your-key&quot;)
 client.remember(&quot;user prefers dark mode&quot;, tags=[&quot;preferences&quot;])
-results = client.recall(&quot;what theme does the user like?&quot;)
 </code></pre>
-<h3>Real-World Memory Implementations</h3>
+<p>You can then recall the user's preference using the following code:</p>
+<pre><code class="language-python">
+results = client.recall(&quot;what theme does the user like?&quot;)
+print(results)
+</code></pre>
+<p>MrMemory uses a combination of vector embeddings and semantic search to provide fast and accurate retrieval of context.</p>
 
-<ol>
-<li><strong>LlamaIndex</strong>: Stores and retrieves large amounts of text data efficiently.</li>
-<li><strong>CrewAI</strong>: Enables multi-agent systems to share and access each other's memories.</li>
-<li><strong>Hermes Agent</strong>: Uses vector similarity and decay functions to retain and retrieve long-term memories.</li>
-<li><strong>Graphiti</strong>: Supports Neo4j, FalkorDB, and Kuzu as storage backends for AI memory.</li>
-<li><strong>MrMemory</strong>: A managed memory API for AI agents that provides a simple and efficient way to store and retrieve memories.</li>
-</ol>
-
-<h3>Alternatives to Mem0, Zep, and MemGPT</h3>
-
-<p>While Mem0, Zep, and MemGPT have their uses, they're limited. But mem0 lacks compression, self-edit tools, and three-layer governance — zep and MemGPT are self-hosted only. MrMemory offers a more comprehensive solution that addresses these limitations.</p>
+<h3>Comparison with Alternatives</h3>
+<p>Other solutions, like Mem0, Zep, and MemGPT, also aim to provide persistent memory for AI agents. However, they come with their own limitations and trade-offs. Mem0 lacks compression and self-edit tools, while Zep is self-hosted only — memGPT requires self-hosting and has limited scalability.</p>
 
 <h3>Conclusion</h3>
-
-<p>AI agent memory limitations are a common problem. By implementing effective forgetting and using real-world examples like MrMemory, you can build AI agents that truly remember. Try MrMemory today and see the difference for yourself!</p>
+<p>Implementing persistent context for your AI agent is crucial for providing effective and personalized interactions. MrMemory provides a simple and scalable solution for building persistent context, with features like compression, self-edit tools, and governance. Try MrMemory today and see how it can improve your AI agent's performance.</p>
 
 <p>---</p>
 
-<p><strong>Related Reading:</strong></p>
+<p><strong>Suggested Internal Links:</strong></p>
 
 <ul>
-<li><a href="link">Agent Memory: Why Your AI Has Amnesia and How to Fix It</a></li>
-<li><a href="link">Your AI Agent Has Amnesia — Here’s How to Fix It</a></li>
-<li><a href="link">MrMemory Documentation</a></li>
+<li><a href="https://mrmemory.dev/docs/what-is-an-ai-memory-system">What Is an AI Memory System? How to Build Persistent Context for Your Agents</a></li>
+<li><a href="https://mrmemory.dev/docs/context-engineering-for-personalization">Context Engineering for Personalization - State Management with Long-Term Memory Notes</a></li>
 </ul>
 
-<p><strong>Tags:</strong> ai-agent-memory, effective-forgetting, mrmemory, real-world-examples, ai-memory-solutions, mem0, zep, memgpt</p>
+<p><strong>Tags:</strong> AI memory, persistent context, contextual memory, MrMemory, Mem0, Zep, MemGPT, AI agents, large language models.</p>
+<p>---</p>
     </div>
 
     <div class="article-cta">
