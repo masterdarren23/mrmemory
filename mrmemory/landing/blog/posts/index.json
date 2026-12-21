@@ -1,5 +1,16 @@
 [
   {
+    "slug": "the-amnesia-epidemic-in-ai-agents",
+    "title": "The Amnesia Epidemic in AI Agents",
+    "description": "title: \"Solving the Persistent Memory Problem in AI Agents: A Practical Guide to Building Effective Context Windows\"",
+    "date": "2026-12-21",
+    "readTime": "2 min read",
+    "tags": [
+      "AI",
+      "MrMemory"
+    ]
+  },
+  {
     "slug": "the-amnesia-epidemic-how-ai-agents-forget",
     "title": "The Amnesia Epidemic: How AI Agents Forget",
     "description": "title: \"Fixing AI Amnesia: Strategies for Implementing Effective Agent Memory in 2026\"",
