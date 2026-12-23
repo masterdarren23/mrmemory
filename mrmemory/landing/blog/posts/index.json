@@ -1,5 +1,13 @@
 [
   {
+    "slug": "untitled",
+    "title": "Untitled",
+    "description": "**Solving the Persistent Memory Problem: Strategies for Effective AI Agent Memory**",
+    "date": "2026-12-23",
+    "readTime": "2 min read",
+    "tags": []
+  },
+  {
     "slug": "memory-management-for-ai-agents-avoiding-context-pollution-and-retrieval-failure",
     "title": "Memory Management for AI Agents: Avoiding Context Pollution and Retrieval Failure",
     "description": "Learn how to implement contextual memory in your AI agents without degrading in performance over time.",
@@ -11,14 +19,6 @@
       "Memory Management",
       "AI Development"
     ]
-  },
-  {
-    "slug": "untitled",
-    "title": "Untitled",
-    "description": "**Building Robust AI Agents with Contextual Conversations**",
-    "date": "2026-12-21",
-    "readTime": "3 min read",
-    "tags": []
   },
   {
     "slug": "the-amnesia-epidemic-in-ai-agents",
