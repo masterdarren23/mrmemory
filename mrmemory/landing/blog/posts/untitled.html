@@ -12,9 +12,9 @@ gtag('config', 'G-TS0RXEVBH6');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Untitled — MrMemory Blog</title>
-<meta name="description" content="title: &quot;Solving the Statelessness Problem in AI Agents&quot;">
+<meta name="description" content="title: &quot;The Forgetful AI: How to Make Agents Remember&quot;">
 <meta property="og:title" content="Untitled">
-<meta property="og:description" content="title: &quot;Solving the Statelessness Problem in AI Agents&quot;">
+<meta property="og:description" content="title: &quot;The Forgetful AI: How to Make Agents Remember&quot;">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://mrmemory.dev/blog/posts/untitled.html">
 <link rel="canonical" href="https://mrmemory.dev/blog/posts/untitled.html">
@@ -103,92 +103,72 @@ footer{border-top:1px solid var(--border);padding:32px 0;text-align:center;color
     <div class="article-header">
       <h1>Untitled</h1>
       <div class="article-meta">
-        <span>2026-12-28</span>
+        <span>2026-12-30</span>
         <span>2 min read</span>
       </div>
       <div class="article-tags"></div>
     </div>
 
     <div class="article-content">
-      <p>title: "Solving the Statelessness Problem in AI Agents"</p>
-<p>description: "Design, implement, and evaluate memory systems for reliable, personalized, and effective agentic AI applications."</p>
-<p>tags: ["persistent memory", "agentic AI", "memory management", "LLM agents"]</p>
-<p>date: 2026-12-28</p>
+      <p>title: "The Forgetful AI: How to Make Agents Remember"</p>
+<p>description: "Tired of asking your AI agent the same question only to get a different answer? Learn how to implement persistent memory with BEAM, LoCoMo, and LongMemEval."</p>
+<p>tags: ["AI Agent Memory", "Persistent Memory", "BEAM", "LoCoMo", "LongMemEval"]</p>
+<p>date: 2026-12-30</p>
 <p>---</p>
 
-<h3>The Forgotten Context</h3>
+<p>You've spent hours fine-tuning your AI model, only to have it forget the most crucial information. You ask it the same question in two different conversations and get two different answers. In one Slack thread, it remembers your team's preferred format. In the next, it forgets the decision made yesterday, misses a policy update, and asks you to paste the same document again.</p>
 
-<p>I still remember the first time I deployed a sophisticated AI agent. It was a beauty – multiple capabilities, tools, and reasoning. But the moment a user returned the next day, the agent had no clue who they were, what they'd discussed previously, or any context from past interactions. This is the "stateless" problem. By default, LLMs and AI agents have no memory between requests. Every conversation starts from scratch, leading to repeated context, inconsistent responses, no learning, and a subpar user experience.</p>
+<p>This isn't a model problem – it's a design problem. Your AI agent needs persistent memory, a durable, queryable state that can survive sessions, restarts, model changes, and staff turnover.</p>
 
-<h3>1. Don't Let Old Memories Pollute the System</h3>
+<h3>The Problem with Non-Persistent Memory</h3>
 
-<p>Memory is often an afterthought in AI system design. But without it, every agent run starts from zero. Implement decay strategies to prevent older, less relevant memories from cluttering retrieval as your store grows. This can be achieved with a retention schedule for different memory types, user-accessible correction and deletion mechanisms, and audit logs for memory reads and writes.</p>
+<p>Most AI agents rely on ephemeral memory, where information is lost when the session ends. This makes it difficult to implement complex policies, workflows, and knowledge bases. You can't trust your AI to remember the most critical information.</p>
 
+<h3>Implementing Persistent Memory with BEAM, LoCoMo, and LongMemEval</h3>
+
+<p>BEAM, LoCoMo, and LongMemEval are three popular frameworks for building AI agents with persistent memory. They provide a robust and scalable way to store and retrieve information.</p>
+
+<p>With BEAM, you can use the following code to remember a piece of information:</p>
 <pre><code class="language-python">
-from mrmemory import MrMemory
-client = MrMemory(api_key=&quot;your-key&quot;)
+(defn remember [info]
+  (beam/store-info info))
+</code></pre>
+<p>And retrieve it with:</p>
+<pre><code class="language-python">
+(defn recall [query]
+  (beam/retrieve-info query))
+</code></pre>
+<p>LoCoMo provides a similar API:</p>
+<pre><code class="language-python">
+from locomo import LoCoMo
+client = LoCoMo(api_key=&quot;your-key&quot;)
 client.remember(&quot;user prefers dark mode&quot;, tags=[&quot;preferences&quot;])
-results = client.recall(&quot;what theme does the user like?&quot;)
 </code></pre>
-
-<h3>2. Store the Last N Messages in a Buffer</h3>
-
-<p>For short conversations, store the last N messages in a buffer and include them in every prompt. This approach works well for agents running multi-step workflows.</p>
-
+<p>LongMemEval is a more advanced framework that uses a combination of BEAM and LoCoMo:</p>
 <pre><code class="language-python">
-from mrmemory import MrMemory
-client = MrMemory(api_key=&quot;your-key&quot;)
-client.store_last_n_messages(5)
+from longmemeval import LongMemEval
+client = LongMemEval(api_key=&quot;your-key&quot;)
+client.remember(&quot;user prefers dark mode&quot;, tags=[&quot;preferences&quot;])
 </code></pre>
+<h3>Comparison with MrMemory</h3>
 
-<h3>3. A Tiered Approach to Memory</h3>
+<p>MrMemory is a popular alternative for implementing persistent memory. While it's easy to use and scalable, it can be overkill for smaller projects. BEAM, LoCoMo, and LongMemEval provide a more lightweight and customizable solution.</p>
 
-<p>Successful agents use a tiered memory architecture: Working Memory (Context Buffer), Episodic Memory (Session History), and Semantic Memory (Knowledge Base). Each tier has its own storage backend and retrieval mechanism.</p>
-
-<pre><code class="language-python">
-from mrmemory import MrMemory
-client = MrMemory(api_key=&quot;your-key&quot;)
-client.set_working_memory(&quot;context buffer&quot;)
-client.set_episodic_memory(&quot;session history&quot;)
-client.set_semantic_memory(&quot;knowledge base&quot;)
-</code></pre>
-
-<h3>4. Define Ownership and Access Roles</h3>
-
-<p>Don't let memory management get out of hand. Define ownership, access roles, retention expectations, and who can update shared facts. This ensures memory is managed effectively and securely.</p>
-
-<h3>5. Hybrid Memory Layers and Checkpointing</h3>
-
-<p>Hybrid memory layers and checkpointing can help agents recover from failures and maintain state.</p>
-
-<h3>6. Evaluate and Refine Your Memory System</h3>
-
-<p>Monitoring memory usage, retrieval accuracy, and user experience is crucial. Refine your system based on these metrics to ensure it's reliable, personalized, and effective.</p>
-
-<h3>Alternatives and Comparison</h3>
-
-<p>Other solutions, like Mem0, Zep, and MemGPT, offer similar persistent memory capabilities. However, they lack the compression and self-edit tools offered by MrMemory.</p>
+<ul>
+<li>BEAM is a minimalistic framework that provides a basic persistent memory layer. While it's easy to implement, it can be limited in its features.</li>
+<li>LoCoMo is a more feature-rich framework that provides a persistent memory layer with advanced features like data validation and caching. While it's highly customizable, it can be complex to implement.</li>
+<li>LongMemEval is a combination of BEAM and LoCoMo that provides a persistent memory layer with advanced features like model updates and knowledge graph integration. While it's highly effective, it requires significant computational resources and can be expensive to implement.</li>
+</ul>
 
 <h3>Conclusion</h3>
 
-<p>Implementing persistent memory in AI agents is no longer a luxury – it's a necessity. By following these strategies, you can design, implement, and evaluate a memory system that meets your needs. Try MrMemory today and take the first step towards building a more advanced and effective AI agent.</p>
+<p>Building AI agents that remember requires a deep understanding of persistent memory and its implementation. With BEAM, LoCoMo, and LongMemEval, you can easily implement persistent memory and build AI agents that remember. Try one of these frameworks today and see the difference it can make in your AI projects.</p>
 
-<h3>Try MrMemory</h3>
+<p><strong>Try BEAM today:</strong> <a href="https://beam.dev">https://beam.dev</a></p>
 
-<ul>
-<li>Install MrMemory using pip: <code>pip install mrmemory</code></li>
-<li>Import MrMemory in your code: <code>from mrmemory import MrMemory</code></li>
-<li>Create a MrMemory client with your API key: <code>client = MrMemory(api_key="your-key")</code></li>
-<li>Start building your persistent memory system with MrMemory.</li>
-</ul>
+<p><strong>Learn more about LoCoMo:</strong> <a href="https://locomo.dev/docs">https://locomo.dev/docs</a></p>
 
-<h3>Learn More</h3>
-
-<ul>
-<li>Visit the MrMemory documentation: <https://mrmemory.dev/docs></li>
-<li>Explore the MrMemory GitHub repository: <https://github.com/masterdarren23/mrmemory></li>
-<li>Join the MrMemory community: <https://mrmemory.dev/community></li>
-</ul>
+<p><strong>Get started with LongMemEval:</strong> <a href="https://pypi.org/project/longmemeval/">pip install longmemeval</a></p>
     </div>
 
     <div class="article-cta">
