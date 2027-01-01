@@ -1,5 +1,16 @@
 [
   {
+    "slug": "store-the-buffer-and-memory-pointer-in-redis",
+    "title": "Store the buffer and memory pointer in Redis",
+    "description": "title: \"Fixing AI Amnesia: How to Implement Contextual Memory and Improve User Experience\"",
+    "date": "2027-01-01",
+    "readTime": "2 min read",
+    "tags": [
+      "AI",
+      "MrMemory"
+    ]
+  },
+  {
     "slug": "the-stateless-problem-why-ai-agents-forget",
     "title": "The Stateless Problem: Why AI Agents Forget",
     "description": "You've spent hours crafting the perfect AI agent, but the moment a user returns, it's like starting from scratch. No context, no memory, no learning. This ",
