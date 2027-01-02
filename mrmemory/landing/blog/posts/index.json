@@ -1,5 +1,13 @@
 [
   {
+    "slug": "untitled",
+    "title": "Untitled",
+    "description": "**Solving the AI Agent Memory Problem: A Practical Guide to Persistent Memory in 2026**",
+    "date": "2027-01-02",
+    "readTime": "1 min read",
+    "tags": []
+  },
+  {
     "slug": "store-the-buffer-and-memory-pointer-in-redis",
     "title": "Store the buffer and memory pointer in Redis",
     "description": "title: \"Fixing AI Amnesia: How to Implement Contextual Memory and Improve User Experience\"",
@@ -20,14 +28,6 @@
       "AI",
       "MrMemory"
     ]
-  },
-  {
-    "slug": "untitled",
-    "title": "Untitled",
-    "description": "title: \"The Forgetful AI: How to Make Agents Remember\"",
-    "date": "2026-12-30",
-    "readTime": "2 min read",
-    "tags": []
   },
   {
     "slug": "building-a-robust-contextual-memory-system-for-ai-agents",
